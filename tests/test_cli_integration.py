@@ -38,6 +38,13 @@ def test_json_output_is_valid_json(tmp_path: Path, capsys) -> None:
     assert payload["summary"]["total"] == 1
 
 
+def test_nonexistent_path_exits_two_not_silently_zero(tmp_path: Path, capsys) -> None:
+    missing = tmp_path / "does_not_exist"
+    exit_code = main([str(missing)])
+    assert exit_code == 2
+    assert "does not exist" in capsys.readouterr().err
+
+
 def test_invalid_config_yaml_exits_two(tmp_path: Path, capsys) -> None:
     (tmp_path / ".suppression-audit.yml").write_text("key: [unbalanced")
     (tmp_path / "f.py").write_text("x = 1\n")

@@ -122,6 +122,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.verbose and config_path is not None:
         err_console.print(f"suppression-audit: using config {config_path}")
 
+    missing_paths = [p for p in scan_config.paths if not p.exists()]
+    if missing_paths:
+        for p in missing_paths:
+            err_console.print(f"[red]suppression-audit: path does not exist: {p}[/red]")
+        return EXIT_USAGE_ERROR
+
     specs = get_active_directive_specs(scan_config)
 
     try:
