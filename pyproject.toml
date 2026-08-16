@@ -37,8 +37,8 @@ dev = ["pytest>=7.4", "pytest-cov>=4.1"]
 suppression-audit = "suppression_audit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/phaz0n/suppression-audit"
-Issues = "https://github.com/phaz0n/suppression-audit/issues"
+Homepage = "https://github.com/snackysm0res/suppression-audit"
+Issues = "https://github.com/snackysm0res/suppression-audit/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/suppression_audit"]
