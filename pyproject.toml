@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "suppression-audit"
+version = "0.1.0"
+description = "Cross-language scanner and git-blame-based hygiene auditor for inline lint/security suppression comments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "phaz0n" }]
+keywords = ["security", "linting", "static-analysis", "code-quality", "cli", "git", "sast", "supply-chain"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "rich>=13.0,<14",
+  "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+
+[project.scripts]
+suppression-audit = "suppression_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/phaz0n/suppression-audit"
+Issues = "https://github.com/phaz0n/suppression-audit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/suppression_audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

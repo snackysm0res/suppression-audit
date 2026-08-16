@@ -1,0 +1,2 @@
+password = "hunter2"  # nosemgrep: generic.secrets.security.detected-generic-secret
+api_key = "abc123"  # NOSONAR
